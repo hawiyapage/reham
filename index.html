@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reham Alnwaiser · Doctor of Optometry</title>
+<meta name="description" content="Reham Alnwaiser, Doctor of Optometry. Early vision screening, patient-centred eye care and a designer's eye for eye-health education.">
+<meta property="og:title" content="Reham Alnwaiser · Doctor of Optometry">
+<meta property="og:description" content="Read the chart, find the hidden number, and meet an optometrist who started in design.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;800&family=Noto+Kufi+Arabic:wght@400;600;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wall:#F3EEE5; --paper:#FFFDF8; --ink:#1C1A17; --ink-2:#5A544B; --ink-3:#958D80; --line:#DDD5C7;
+  --red:#C8323F; --sage:#4F6B58; --sage-bg:#E5EBE3; --plum:#6B4A6E; --plum-bg:#EFE6EE;
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Archivo",system-ui,sans-serif;
+}
+html[lang="ar"]{ --serif:"Noto Naskh Arabic",serif; --sans:"Noto Kufi Arabic",system-ui,sans-serif; }
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html[lang="ar"] body{font-size:16px;line-height:1.85}
+a{color:inherit}
+.w{max-width:1100px;margin:0 auto;padding:0 24px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.cap{font:600 11.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+html[lang="ar"] .cap{letter-spacing:0;font-size:13px}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;pointer-events:none}
+.top > *{pointer-events:auto}
+.mono{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:400 20px var(--serif);text-decoration:none;background:var(--wall);direction:ltr}
+html[lang="ar"] .mono{font-family:"Instrument Serif",serif}
+.top-r{display:flex;gap:8px}
+.pill{height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--wall);font:600 13px var(--sans);display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;color:var(--ink)}
+.pill.dark{background:var(--ink);color:var(--wall)}
+.pill svg{width:15px;height:15px}
+
+/* 1. the chart on the wall */
+.wall{min-height:100vh;display:grid;place-items:center;padding:96px 20px 56px;position:relative;text-align:center}
+.wall::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 45%,#FFFCF4 0%,transparent 70%);pointer-events:none}
+.board{position:relative;background:#fff;width:min(460px,100%);padding:34px 28px 26px;box-shadow:0 1px 0 var(--line),0 50px 80px -60px rgba(28,26,23,.55);border-radius:4px;direction:ltr}
+.board::before,.board::after{content:"";position:absolute;top:-9px;width:14px;height:14px;border-radius:50%;background:#B9AF9F;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+.board::before{left:22px}.board::after{right:22px}
+.chart{position:relative;user-select:none}
+.layer{display:grid;gap:4px;font-family:"Archivo",sans-serif;font-weight:800;color:#111}
+.layer.blur{filter:blur(5px);opacity:.85;transition:opacity .6s}
+.chart.on .layer.blur{opacity:0}
+.layer.sharp{position:absolute;inset:0;clip-path:circle(var(--r,0px) at var(--x,50%) var(--y,40%));transition:clip-path .9s cubic-bezier(.2,.7,.2,1)}
+.layer.sharp.drag{transition:none}
+.ln{display:flex;justify-content:center;gap:.45em;line-height:1.05}
+.l1{font-size:110px}.l2{font-size:72px}.l3{font-size:52px}.l4{font-size:38px}.l5{font-size:28px}.l6{font-size:21px}
+.l7{font-size:13px;letter-spacing:.3em;font-weight:600;gap:0;margin-top:6px}
+.l6{border-block:2px solid var(--red);padding:5px 0;margin:4px 0}
+.board-foot{display:flex;justify-content:space-between;margin-top:16px;font:600 10.5px var(--sans);letter-spacing:.16em;color:var(--ink-3)}
+.wall-copy{margin-top:34px;position:relative}
+.wall h1{font:400 clamp(44px,7vw,84px)/1 var(--serif);margin:10px 0 8px;letter-spacing:-.01em}
+html[lang="ar"] .wall h1{font-weight:700;line-height:1.3;font-size:clamp(40px,6.4vw,72px)}
+.wall h1 i{color:var(--red)}
+html[lang="ar"] .wall h1 i{font-style:normal}
+.wall .say{color:var(--ink-2);margin:0 auto;max-width:460px}
+.glasses{margin-top:22px}
+.hint{display:block;margin-top:10px;font-size:13px;color:var(--ink-3)}
+
+/* 2. near vision card (about) */
+.near{padding:80px 0}
+.card-n{background:var(--paper);max-width:720px;margin:0 auto;padding:46px clamp(22px,6vw,64px) 40px;border-radius:6px;box-shadow:0 30px 60px -50px rgba(28,26,23,.5);position:relative}
+.card-n .cap{text-align:center;margin-bottom:26px}
+.nrow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px dotted var(--line)}
+.nrow:last-child{border-bottom:0}
+.nrow .n{font:600 11px var(--sans);color:var(--red);letter-spacing:.06em;direction:ltr}
+.nrow p{margin:0;font-family:var(--serif)}
+html[lang="ar"] .nrow p{font-family:"Noto Naskh Arabic",serif}
+.n1 p{font-size:clamp(28px,4.4vw,40px);line-height:1.15}
+.n2 p{font-size:clamp(21px,3vw,26px);line-height:1.3}
+.n3 p{font-size:19px;line-height:1.45}
+.n4 p{font-size:16px;line-height:1.55;color:var(--ink-2)}
+.n5 p{font-size:13px;line-height:1.6;color:var(--ink-2)}
+html[lang="ar"] .n1 p,html[lang="ar"] .n2 p{line-height:1.55}
+
+/* 3. glasses (experience) */
+.specs{padding:40px 0 90px}
+.title{font:400 clamp(36px,5vw,58px)/1.05 var(--serif);margin:8px 0 0}
+html[lang="ar"] .title{font-weight:700;line-height:1.35;font-size:clamp(30px,4.4vw,48px)}
+.head{text-align:center;margin-bottom:44px}
+.head p{color:var(--ink-2);max-width:520px;margin:10px auto 0}
+.frame{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);align-items:stretch}
+.lens{border:10px solid var(--ink);border-radius:34% 34% 42% 42% / 26% 26% 40% 40%;padding:46px 60px 76px;background:var(--paper);min-height:440px;position:relative}
+.lens.clin{background:linear-gradient(160deg,#FFFDF8 0%,var(--sage-bg) 140%)}
+.lens.crea{background:linear-gradient(200deg,#FFFDF8 0%,var(--plum-bg) 140%)}
+.lens::after{content:"";position:absolute;top:30px;inset-inline-start:46px;width:60px;height:22px;border-radius:50%;border-top:3px solid rgba(255,255,255,.95);transform:rotate(-18deg)}
+.bridge{height:28px;border-top:10px solid var(--ink);border-radius:50% 50% 0 0 / 100% 100% 0 0;align-self:center;margin-top:-90px}
+.lens h3{margin:0 0 4px;text-align:center;font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase}
+html[lang="ar"] .lens h3{letter-spacing:0;font-size:14px}
+.lens.clin h3{color:var(--sage)}.lens.crea h3{color:var(--plum)}
+.lens .eye{text-align:center;font:400 34px var(--serif);margin-bottom:18px;direction:ltr}
+.role{padding:12px 0;border-top:1px solid rgba(28,26,23,.1)}
+.role b{display:block;font:400 21px/1.25 var(--serif)}
+html[lang="ar"] .role b{font:700 18px/1.5 "Noto Naskh Arabic",serif}
+.role span{display:block;font-size:13.5px;color:var(--ink-2)}
+.role small{display:block;font-size:12.5px;color:var(--ink-3);margin-top:2px}
+.role ul{margin:6px 0 0;padding-inline-start:16px;font-size:13.5px;color:var(--ink-2)}
+
+/* 4. ishihara */
+.plate{background:var(--ink);color:var(--wall);padding:90px 0}
+.plate-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.plate .cap{color:#A79E90}
+.plate .title{color:#fff}
+.plate p{color:#C9C0B2}
+.disc{width:min(380px,100%);aspect-ratio:1;border-radius:50%;margin:0 auto;display:block;background:#2A2722;box-shadow:0 0 0 10px #2A2722,0 0 0 11px #3A362F}
+.guess{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.guess button{font:600 15px var(--sans);min-width:56px;height:48px;padding:0 16px;border-radius:999px;border:1.5px solid #5A544B;background:transparent;color:#fff;cursor:pointer}
+.guess button:hover{border-color:#fff}
+.verdict{margin-top:18px;min-height:56px;font:400 22px/1.35 var(--serif);color:#fff}
+html[lang="ar"] .verdict{font:600 18px/1.7 "Noto Naskh Arabic",serif}
+.verdict em{color:#F2A65A;font-style:normal}
+
+/* 5. register (community) */
+.register{padding:90px 0}
+.sight{display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap;margin:-10px 0 34px;text-align:center}
+.sight .tag{font:400 30px var(--serif);direction:ltr}
+html[lang="ar"] .sight .tag{font-family:"Noto Naskh Arabic",serif;font-weight:700;font-size:24px}
+.sight .tag b{color:var(--red);font-weight:400}
+.sight p{margin:0;color:var(--ink-2);max-width:440px}
+.book{background:var(--paper);border-radius:6px;box-shadow:0 30px 60px -50px rgba(28,26,23,.5);overflow:hidden}
+.book table{width:100%;border-collapse:collapse}
+.book th{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);text-align:start;padding:16px 22px;border-bottom:2px solid var(--ink)}
+html[lang="ar"] .book th{letter-spacing:0;font-size:13px}
+.book td{padding:15px 22px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+.book tr:last-child td{border-bottom:0}
+.book td:first-child{white-space:nowrap;color:var(--ink-3);font-size:13.5px;width:150px}
+.book td b{font-weight:600}
+.book td span{color:var(--ink-2)}
+.who{display:inline-block;font:600 11px var(--sans);padding:2px 8px;border-radius:4px;background:var(--sage-bg);color:var(--sage);margin-inline-start:6px;vertical-align:2px}
+html[lang="ar"] .who{font-size:12px}
+
+/* 6. poster */
+.stage{padding:20px 0 90px}
+.stage-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:center}
+.poster{background:#fff;aspect-ratio:1/1.08;border-radius:4px;padding:26px 24px;box-shadow:0 40px 70px -50px rgba(28,26,23,.6);transform:rotate(-2deg);display:flex;flex-direction:column;direction:ltr;text-align:left}
+.poster .band{background:var(--red);color:#fff;font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:8px 10px;margin:-26px -24px 18px;border-radius:4px 4px 0 0}
+.poster h3{font:400 25px/1.15 var(--serif);margin:0 0 12px}
+.poster .au{font-size:12px;color:var(--ink-2)}
+.poster .grid{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.poster .grid div{height:64px;background:var(--wall);border-radius:3px;position:relative;overflow:hidden}
+.poster .grid div::after{content:"";position:absolute;inset:16px;border-radius:50%;border:2px solid rgba(200,50,63,.35)}
+.poster .grid div:nth-child(2)::after{border-color:rgba(79,107,88,.4);inset:10px 22px}
+.poster .grid div:nth-child(3)::after{border-radius:0;border-width:0 0 2px 2px;inset:14px 18px}
+.talks{list-style:none;margin:22px 0 0;padding:0}
+.talks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.talks li:last-child{border-bottom:1px solid var(--line)}
+.talks .k{font:400 22px var(--serif);color:var(--red);direction:ltr}
+.talks b{display:block;font-weight:600}
+.talks span{color:var(--ink-2);font-size:14px}
+
+/* 7. degree strip */
+.degree{border-block:1.5px solid var(--ink);padding:26px 0}
+.degree .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.degree .big{font:400 clamp(24px,3vw,32px)/1.2 var(--serif)}
+html[lang="ar"] .degree .big{font:700 22px/1.6 "Noto Naskh Arabic",serif}
+.degree .big i{color:var(--red)}
+html[lang="ar"] .degree .big i{font-style:normal}
+.certs{display:flex;gap:10px;flex-wrap:wrap}
+.cert{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:10px 14px;font-size:13.5px}
+.cert b{display:block;font-weight:600}
+.cert span{color:var(--ink-3);font-size:12.5px}
+
+/* 8. appointment slip */
+.appt{padding:90px 0 70px}
+.slip{max-width:640px;margin:0 auto;background:var(--paper);border-radius:10px;display:grid;grid-template-columns:minmax(0,1fr) 150px;box-shadow:0 30px 60px -45px rgba(28,26,23,.55);position:relative}
+.slip-main{padding:34px 34px 30px}
+.slip-main .title{font-size:clamp(32px,4.2vw,46px)}
+.slip-main p{color:var(--ink-2);margin:10px 0 20px}
+.stub{border-inline-start:2px dashed var(--line);padding:30px 18px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center}
+.stub .d{font:400 54px/1 var(--serif);color:var(--red)}
+.stub small{font-size:12px;color:var(--ink-3)}
+.slip::before,.slip::after{content:"";position:absolute;inset-inline-end:141px;width:18px;height:18px;border-radius:50%;background:var(--wall)}
+.slip::before{top:-9px}.slip::after{bottom:-9px}
+footer{padding:26px 24px 34px;text-align:center;font-size:13px;color:var(--ink-3)}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .plate-in,.stage-in{grid-template-columns:minmax(0,1fr)}
+  .frame{grid-template-columns:minmax(0,1fr)}
+  .bridge{width:60px;height:40px;margin:-6px auto;border-top:0;border-inline-start:10px solid var(--ink);border-radius:0}
+  .lens{min-height:0;border-radius:140px 140px 160px 160px / 110px 110px 150px 150px;padding:50px 34px 96px}
+  .poster{max-width:340px;margin:0 auto}
+}
+@media (max-width:600px){
+  .w{padding:0 16px}
+  .l1{font-size:84px}.l2{font-size:56px}.l3{font-size:42px}.l4{font-size:31px}.l5{font-size:24px}.l6{font-size:18px}.l7{font-size:11px;letter-spacing:.22em}
+  .book thead{display:none}
+  .book tr{display:block;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .book td{display:block;padding:0;border:0;width:auto!important}
+  .book td:first-child{margin-bottom:2px}
+  .slip{grid-template-columns:minmax(0,1fr)}
+  .stub{border-inline-start:0;border-top:2px dashed var(--line);flex-direction:row;gap:12px}
+  .stub .d{font-size:40px}
+  .slip::before,.slip::after{display:none}
+  .lens{padding:46px 28px 96px}
+  .pill span.t{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="mono" href="#top" aria-label="Reham Alnwaiser">RA</a>
+  <div class="top-r">
+    <button class="pill" id="lang" type="button">عربي</button>
+    <a class="pill dark" href="https://www.linkedin.com/in/reham-alnwaiser-a6537b308/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="t">LinkedIn</span></a>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- 1 · THE CHART ON THE WALL -->
+<section class="wall">
+  <div>
+    <div class="board" id="board">
+      <div class="chart" id="chart">
+        <div class="layer blur" aria-hidden="true">
+          <div class="ln l1">R</div><div class="ln l2"><span>E</span><span>H</span></div><div class="ln l3"><span>A</span><span>M</span></div><div class="ln l4"><span>A</span><span>L</span><span>N</span></div><div class="ln l5"><span>W</span><span>A</span><span>I</span><span>S</span></div><div class="ln l6"><span>E</span><span>R</span></div><div class="ln l7">DOCTOR OF OPTOMETRY</div>
+        </div>
+        <div class="layer sharp" id="sharp" aria-label="Reham Alnwaiser, Doctor of Optometry">
+          <div class="ln l1">R</div><div class="ln l2"><span>E</span><span>H</span></div><div class="ln l3"><span>A</span><span>M</span></div><div class="ln l4"><span>A</span><span>L</span><span>N</span></div><div class="ln l5"><span>W</span><span>A</span><span>I</span><span>S</span></div><div class="ln l6"><span>E</span><span>R</span></div><div class="ln l7">DOCTOR OF OPTOMETRY</div>
+        </div>
+      </div>
+      <div class="board-foot"><span>6 M</span><span>20 / 20</span><span>OU</span></div>
+    </div>
+
+    <div class="wall-copy">
+      <div class="cap" data-t="k1">Can you read the last line?</div>
+      <h1 data-t="h1">Reham <i>Alnwaiser</i></h1>
+      <p class="say" data-t="say">Doctor of Optometry, Qassim University. I screen eyes early, explain them simply, and care about the patient behind every reading.</p>
+      <button class="pill dark glasses" id="specsBtn" type="button" data-t="put">Put on the glasses</button>
+      <span class="hint" data-t="hint">Move over the chart to look through the lens</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · NEAR VISION CARD -->
+<section class="near">
+  <div class="w">
+    <div class="card-n rv">
+      <div class="cap" data-t="nk">Near vision card · read at 40 cm</div>
+      <div class="nrow n1"><span class="n">N24</span><p data-t="n1">Hello, I&rsquo;m Reham.</p></div>
+      <div class="nrow n2"><span class="n">N18</span><p data-t="n2">A Doctor of Optometry who believes the best eye exam is the early one.</p></div>
+      <div class="nrow n3"><span class="n">N12</span><p data-t="n3">I graduated with honours from Qassim University and I&rsquo;m now an intern at Eastern Health Cluster in Al Khobar.</p></div>
+      <div class="nrow n4"><span class="n">N8</span><p data-t="n4">Before the clinic, I spent years in branding and design. Today I use both: clinical care, and content that makes eye health easy to understand.</p></div>
+      <div class="nrow n5"><span class="n">N5</span><p data-t="n5">If you read this line without squinting, your near vision is fine. If you&rsquo;re hiring, keep scrolling.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · TWO LENSES -->
+<section class="specs" id="experience">
+  <div class="w">
+    <div class="head rv"><div class="cap" data-t="sk">Experience</div><h2 class="title" data-t="sh">Two lenses, one clear view</h2><p data-t="sp">One lens is the clinic. The other is design. Together they shape how I care for patients and how I explain it.</p></div>
+    <div class="frame rv">
+      <div class="lens clin">
+        <h3 data-t="cl">Clinical</h3><div class="eye">OD</div>
+        <div class="role"><b data-t="r1">Optometry Intern</b><span data-t="r1o">Eastern Health Cluster · Al Khobar</span><small data-t="r1d">Nov 2026 to now</small></div>
+        <div class="role"><b data-t="r2">Optometry Intern</b><span data-t="r2o">Qassim Health Cluster · Unayzah</span><small data-t="r2d">Jul to Nov 2026</small><ul><li data-t="r2a">Refraction, diagnostic testing, contact lenses</li><li data-t="r2b">School screenings with referrals to King Saud Hospital</li></ul></div>
+        <div class="role"><b data-t="r3">Clinical Optometry Trainee</b><span data-t="r3o">Vision Eye Specialist Center · Buraydah</span><small data-t="r3d">Jun to Sep 2025</small><ul><li data-t="r3a">Binocular vision and diagnostic testing</li></ul></div>
+      </div>
+      <div class="bridge" aria-hidden="true"></div>
+      <div class="lens crea">
+        <h3 data-t="cr">Creative</h3><div class="eye">OS</div>
+        <div class="role"><b data-t="r4">Brand Marketing Specialist</b><span data-t="r4o">SS Marketing · Buraydah</span><small data-t="r4d">Jul 2025 to Aug 2026</small><ul><li data-t="r4a">Campaigns and customer engagement</li><li data-t="r4b">Helped launch three new branches</li></ul></div>
+        <div class="role"><b data-t="r5">Graphic Designer</b><span data-t="r5o">SS Marketing · Remote</span><small data-t="r5d">Mar 2024 to Aug 2026</small><ul><li data-t="r5a">Visual identities, branding and product photography</li><li data-t="r5b">Social media accounts and content</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · ISHIHARA PLATE -->
+<section class="plate" id="plate">
+  <div class="w plate-in">
+    <canvas class="disc rv" id="disc" width="760" height="760" aria-label="Colour vision plate with a hidden number"></canvas>
+    <div class="rv">
+      <div class="cap" data-t="pk">Colour vision plate</div>
+      <h2 class="title" data-t="ph">What number do you see?</h2>
+      <p data-t="pp">There is a number hidden in the dots. It is also the number of community screening efforts on this page.</p>
+      <div class="guess" id="guess"><button type="button">3</button><button type="button">6</button><button type="button">9</button><button type="button" data-t="none">Nothing</button></div>
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · SCREENING REGISTER -->
+<section class="register" id="community">
+  <div class="w">
+    <div class="head rv"><div class="cap" data-t="gk">Screening register</div><h2 class="title" data-t="gh">Eyes checked outside the clinic</h2></div>
+    <div class="sight rv"><div class="tag">Sight Together <b>·</b> لنبصر معًا</div><p data-t="gp">A community initiative for early eye screening and awareness, with the Sukkar National Diabetes Association. Member since Feb 2025.</p></div>
+    <div class="book rv">
+      <table>
+        <thead><tr><th data-t="t1">When</th><th data-t="t2">Where and what</th></tr></thead>
+        <tbody>
+          <tr><td data-t="a1d">Sep to Oct 2026</td><td><b data-t="a1">Kindergarten, primary and middle schools</b> <span data-t="a1s">· screenings and referrals to King Saud Hospital</span><span class="who" data-t="kids">Children</span></td></tr>
+          <tr><td data-t="a2d">Oct 2026</td><td><b data-t="a2">13th medical caravan</b> <span data-t="a2s">· eye clinic at Al-Fawarah Health Center</span></td></tr>
+          <tr><td data-t="a3d">World Diabetes Day</td><td><b data-t="a3">Three days of diabetic eye checks</b> <span data-t="a3s">· with interactive sessions for children</span></td></tr>
+          <tr><td data-t="a4d">World Sight Day</td><td><b data-t="a4">Children&rsquo;s vision checks</b> <span data-t="a4s">· at the Sukkar Association, with Ain Optics</span><span class="who" data-t="kids">Children</span></td></tr>
+          <tr><td data-t="a5d">Kindergarten visit</td><td><b data-t="a5">With Abser Charity</b> <span data-t="a5s">· preliminary vision checks</span><span class="who" data-t="kids">Children</span></td></tr>
+          <tr><td data-t="a6d">Oct to Nov 2025</td><td><b data-t="a6">KFSH optometry department</b> <span data-t="a6s">· patient care and clinical tasks</span></td></tr>
+          <tr><td data-t="a7d">Oct 2025</td><td><b data-t="a7">30-hour screening initiative, Unayzah</b> <span data-t="a7s">· vision and vital signs, Saudi Society of Optometry</span></td></tr>
+          <tr><td data-t="a8d">Aug 2025</td><td><b data-t="a8">Sight for All Foundation</b> <span data-t="a8s">· eye-health talks and screenings</span><span class="who" data-t="kids">Children</span></td></tr>
+          <tr><td data-t="a9d">2023 to 2025</td><td><b data-t="a9">Non-profit and university volunteering</b> <span data-t="a9s">· National Center for Non-Profit Sector, Qassim University clubs</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · POSTER AND STAGE -->
+<section class="stage" id="research">
+  <div class="w stage-in">
+    <div class="poster rv">
+      <div class="band">10th Saudi Optometry Conference · Poster</div>
+      <h3>Vitamin D level in tears as a biomarker for myopia</h3>
+      <div class="au">Using AI data augmentation as an enhancement tool · Qassim University</div>
+      <div class="grid" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+    </div>
+    <div class="rv">
+      <div class="cap" data-t="ok">Research and speaking</div>
+      <h2 class="title" data-t="oh">From the poster wall to the stage</h2>
+      <ul class="talks">
+        <li><span class="k">01</span><div><b data-t="o1">Scientific poster, 10th Saudi Optometry Conference</b><span data-t="o1s">Presented the poster and represented Qassim University at its stand</span></div></li>
+        <li><span class="k">02</span><div><b data-t="o2">Speaker, 4th SPSC International Patient Safety Conference</b><span data-t="o2s">Qassim Health Cluster · Dec 2023</span></div></li>
+        <li><span class="k">03</span><div><b data-t="o3">Guest speaker on blood donation</b><span data-t="o3s">Health volunteering · Aug 2024</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · DEGREE -->
+<section class="degree">
+  <div class="w">
+    <div class="big rv" data-t="dg">Doctor of Optometry, <i>with honours</i> · Qassim University, 2021 to 2026</div>
+    <div class="certs rv">
+      <div class="cert"><b data-t="c1">Basic Life Support</b><span data-t="c1s">Saudi Red Crescent</span></div>
+      <div class="cert"><b data-t="c2">Optometry and diagnostic course</b><span data-t="c2s">Eastern Health Cluster</span></div>
+      <div class="cert"><b data-t="c3">Conference speaker</b><span data-t="c3s">Saudi Society of Optometry</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · APPOINTMENT SLIP -->
+<section class="appt" id="contact">
+  <div class="w">
+    <div class="slip rv">
+      <div class="slip-main">
+        <div class="cap" data-t="mk">Book a follow-up</div>
+        <h2 class="title" data-t="mh">Let&rsquo;s talk eyes.</h2>
+        <p data-t="mp">Clinical roles, screening programmes, or eye-health content. I&rsquo;d love to hear from you.</p>
+        <a class="pill dark" href="https://www.linkedin.com/in/reham-alnwaiser-a6537b308/" target="_blank" rel="noopener"><span data-t="mb">Message me on LinkedIn</span></a>
+      </div>
+      <div class="stub"><span class="cap" data-t="st">Next visit</span><span class="d">20/20</span><small data-t="ss">no waiting list</small></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer data-t="ft">© 2026 Reham Alnwaiser · Look after your eyes.</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s);
+
+  const AR = {
+    k1:'تقدر تقرأ السطر الأخير؟', h1:'رهام <i>النويصر</i>',
+    say:'دكتورة بصريات من جامعة القصيم. أفحص العيون بدري، وأشرحها ببساطة، ويهمني المريض قبل الأرقام.',
+    put:'البس النظارة', hint:'مرّر على اللوحة عشان تشوف من خلال العدسة',
+    nk:'بطاقة الرؤية القريبة · اقرأها على بعد 40 سم',
+    n1:'هلا، أنا رهام.', n2:'دكتورة بصريات، وأؤمن إن أفضل فحص هو الفحص المبكر.',
+    n3:'تخرجت من جامعة القصيم مع مرتبة الشرف، وحاليًا في سنة الامتياز بتجمع الشرقية الصحي في الخبر.',
+    n4:'قبل العيادة، اشتغلت سنوات في التصميم والهوية. واليوم أجمع الاثنين: رعاية سريرية، ومحتوى يخلي صحة العين سهلة الفهم.',
+    n5:'إذا قريت هالسطر بدون ما تضيّق عيونك، نظرك القريب سليم. وإذا تدور موظفة، كمّل تحت.',
+    sk:'الخبرات', sh:'عدستين، ورؤية وحدة واضحة', sp:'عدسة للعيادة، وعدسة للتصميم. والاثنتين مع بعض يشكّلون طريقتي في رعاية المريض وفي الشرح له.',
+    cl:'سريري', cr:'إبداعي',
+    r1:'طبيبة امتياز بصريات', r1o:'تجمع الشرقية الصحي · الخبر', r1d:'من نوفمبر 2026 إلى الآن',
+    r2:'طبيبة امتياز بصريات', r2o:'تجمع القصيم الصحي · عنيزة', r2d:'من يوليو إلى نوفمبر 2026', r2a:'قياس النظر، والفحوصات التشخيصية، والعدسات اللاصقة', r2b:'فحص طلاب المدارس وتحويل الحالات لمستشفى الملك سعود',
+    r3:'متدرّبة بصريات سريرية', r3o:'مركز فيجن التخصصي للعيون · بريدة', r3d:'من يونيو إلى سبتمبر 2025', r3a:'الرؤية الثنائية والفحوصات التشخيصية',
+    r4:'أخصائية تسويق العلامة التجارية', r4o:'SS Marketing · بريدة', r4d:'من يوليو 2025 إلى أغسطس 2026', r4a:'حملات تسويقية والتفاعل مع العملاء', r4b:'ساهمت في إطلاق ثلاثة فروع جديدة',
+    r5:'مصممة جرافيك', r5o:'SS Marketing · عن بُعد', r5d:'من مارس 2024 إلى أغسطس 2026', r5a:'هويات بصرية، وعلامات تجارية، وتصوير منتجات', r5b:'إدارة حسابات التواصل الاجتماعي والمحتوى',
+    pk:'لوحة فحص الألوان', ph:'وش الرقم اللي تشوفه؟', pp:'فيه رقم مخبّى بين النقاط. وهو نفس عدد مبادرات الفحص المجتمعي اللي في هالصفحة.', none:'ولا شي',
+    gk:'سجل الفحوصات', gh:'عيون فحصناها برّا العيادة', gp:'مبادرة مجتمعية للفحص المبكر والتوعية بصحة العين، مع جمعية سكر الوطنية للسكري. عضوة من فبراير 2025.',
+    t1:'متى', t2:'وين ووش', kids:'أطفال',
+    a1d:'سبتمبر – أكتوبر 2026', a1:'الروضات والمدارس الابتدائية والمتوسطة', a1s:'· فحص وتحويل لمستشفى الملك سعود',
+    a2d:'أكتوبر 2026', a2:'القافلة الطبية الثالثة عشرة', a2s:'· عيادة العيون في مركز صحي الفوارة',
+    a3d:'اليوم العالمي للسكري', a3:'ثلاثة أيام فحص عيون لمرضى السكري', a3s:'· مع أنشطة تفاعلية للأطفال',
+    a4d:'اليوم العالمي للبصر', a4:'فحص نظر الأطفال', a4s:'· في جمعية سكر، مع عين للبصريات',
+    a5d:'زيارة روضة', a5:'مع جمعية أبصر الخيرية', a5s:'· فحوصات بصرية أولية',
+    a6d:'أكتوبر – نوفمبر 2025', a6:'قسم البصريات في مستشفى الملك فهد التخصصي', a6s:'· رعاية المرضى والمهام السريرية',
+    a7d:'أكتوبر 2025', a7:'مبادرة فحص 30 ساعة في عنيزة', a7s:'· فحص نظر وعلامات حيوية مع الجمعية السعودية للبصريات',
+    a8d:'أغسطس 2025', a8:'مؤسسة البصر للجميع', a8s:'· محاضرات توعوية وفحص نظر',
+    a9d:'2023 – 2025', a9:'تطوع غير ربحي وجامعي', a9s:'· المركز الوطني لتنمية القطاع غير الربحي، وأندية جامعة القصيم',
+    ok:'الأبحاث والمشاركات', oh:'من جدار الملصقات إلى المنصة',
+    o1:'ملصق علمي في مؤتمر البصريات السعودي العاشر', o1s:'قدّمت الملصق ومثّلت جامعة القصيم في ركنها',
+    o2:'متحدثة في المؤتمر الدولي الرابع لسلامة المرضى SPSC', o2s:'تجمع القصيم الصحي · ديسمبر 2023',
+    o3:'متحدثة ضيفة عن التبرع بالدم', o3s:'التطوع الصحي · أغسطس 2024',
+    dg:'دكتوراه البصريات، <i>مع مرتبة الشرف</i> · جامعة القصيم، 2021 – 2026',
+    c1:'الإنعاش القلبي الأساسي', c1s:'هيئة الهلال الأحمر السعودي', c2:'دورة البصريات والتشخيص', c2s:'تجمع الشرقية الصحي', c3:'متحدثة في مؤتمر', c3s:'الجمعية السعودية للبصريات',
+    mk:'احجز موعد متابعة', mh:'خلنا نسولف عن العيون.', mp:'فرص سريرية، أو برامج فحص، أو محتوى عن صحة العين. يسعدني تواصلك.', mb:'راسلني على لينكدإن',
+    st:'الموعد الجاي', ss:'بدون قائمة انتظار',
+    ft:'© 2026 رهام النويصر · انتبه لعيونك.'
+  };
+  const EN = {}; document.querySelectorAll('[data-t]').forEach(el => { if (!(el.dataset.t in EN)) EN[el.dataset.t] = el.innerHTML; });
+  const V = {
+    en:{ title:'Reham Alnwaiser · Doctor of Optometry', lang:'عربي', off:'Take them off',
+      right:'Yes, <em>9</em>. Nine screening efforts, from kindergartens to a medical caravan. They&rsquo;re listed just below.',
+      wrong:n=>`You saw <em>${n}</em>. Close, but it&rsquo;s <em>9</em>, the number of screening efforts listed below. A full colour vision test is worth a visit.`,
+      none:'Nothing? It&rsquo;s a <em>9</em>. If it was hard to see, a proper colour vision test is a good idea.' },
+    ar:{ title:'رهام النويصر · دكتورة بصريات', lang:'EN', off:'شيل النظارة',
+      right:'صح، <em>9</em>. تسع مبادرات فحص، من الروضات إلى القافلة الطبية. تلقاها تحت.',
+      wrong:n=>`شفت <em>${n}</em>؟ قريب، بس الرقم <em>9</em>، عدد مبادرات الفحص اللي تحت. يستاهل تسوي فحص ألوان كامل.`,
+      none:'ما شفت شي؟ الرقم <em>9</em>. إذا كان صعب تشوفه، فحص الألوان الكامل فكرة حلوة.' }
+  };
+  let lang = 'en';
+  function applyLang(n){
+    lang = n; const h = document.documentElement; h.lang = n; h.dir = n === 'ar' ? 'rtl' : 'ltr'; document.title = V[n].title;
+    const d = n === 'ar' ? AR : EN; document.querySelectorAll('[data-t]').forEach(el => { const v = d[el.dataset.t]; if (v != null) el.innerHTML = v; });
+    $('#lang').textContent = V[n].lang; setSpecsLabel(); if (last) answer(last);
+  }
+  $('#lang').onclick = () => applyLang(lang === 'en' ? 'ar' : 'en');
+
+  /* chart lens */
+  const sharp = $('#sharp'), chart = $('#chart'); let on = false;
+  function setSpecsLabel(){ $('#specsBtn').innerHTML = on ? V[lang].off : (lang === 'ar' ? AR.put : EN.put); }
+  function lensAt(x, y, r){ sharp.style.setProperty('--x', x + 'px'); sharp.style.setProperty('--y', y + 'px'); sharp.style.setProperty('--r', r + 'px'); }
+  function wear(v){ on = v; chart.classList.toggle('on', v); const b = chart.getBoundingClientRect(); sharp.classList.remove('drag'); lensAt(b.width / 2, b.height / 2, v ? Math.hypot(b.width, b.height) : 0); setSpecsLabel(); }
+  chart.addEventListener('pointermove', e => { if (on || e.pointerType !== 'mouse') return; const b = chart.getBoundingClientRect(); sharp.classList.add('drag'); lensAt(e.clientX - b.left, e.clientY - b.top, 80); });
+  chart.addEventListener('pointerleave', () => { if (!on) { sharp.classList.remove('drag'); sharp.style.setProperty('--r', '0px'); } });
+  $('#specsBtn').onclick = () => wear(!on);
+  const touch = !matchMedia('(hover: hover)').matches;
+  if (touch) { $('.hint').style.display = 'none'; }
+  setTimeout(() => wear(true), reduce ? 0 : 1400);
+
+  /* ishihara plate */
+  const cv = $('#disc'), cx = cv.getContext('2d'); const S = cv.width;
+  function rnd(seed){ return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+  function drawPlate(reveal){
+    const m = document.createElement('canvas'); m.width = m.height = S; const mx = m.getContext('2d');
+    mx.fillStyle = '#000'; mx.font = `800 ${S * .62}px Archivo, Arial, sans-serif`; mx.textAlign = 'center'; mx.textBaseline = 'middle'; mx.fillText('9', S / 2, S / 2 + S * .03);
+    const md = mx.getImageData(0, 0, S, S).data;
+    const r = rnd(42); cx.clearRect(0, 0, S, S);
+    const inside = ['#E0843A', '#D86B2F', '#EDA153', '#C9572B', '#F2B064'];
+    const outside = ['#8FA563', '#A7B66F', '#6F8B52', '#B9BE7C', '#94AA70', '#C2C589'];
+    const dots = [];
+    for (let i = 0; i < 9000 && dots.length < 1500; i++) {
+      const rad = 5 + r() * 13, a = r() * Math.PI * 2, d = Math.sqrt(r()) * (S / 2 - rad - 6);
+      const x = S / 2 + Math.cos(a) * d, y = S / 2 + Math.sin(a) * d;
+      if (dots.some(o => Math.hypot(o[0] - x, o[1] - y) < o[2] + rad + 2)) continue;
+      dots.push([x, y, rad]);
+    }
+    for (const [x, y, rad] of dots) {
+      const hit = md[((y | 0) * S + (x | 0)) * 4 + 3] > 128;
+      const pal = hit ? inside : outside;
+      cx.fillStyle = reveal ? (hit ? '#E0843A' : '#3A3630') : pal[(r() * pal.length) | 0];
+      cx.beginPath(); cx.arc(x, y, rad, 0, Math.PI * 2); cx.fill();
+    }
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => drawPlate(false));
+  let last = null;
+  function answer(v){
+    last = v; const t = V[lang];
+    $('#verdict').innerHTML = v === '9' ? t.right : (v === '?' ? t.none : t.wrong(v));
+    drawPlate(true);
+  }
+  $('#guess').onclick = e => { const b = e.target.closest('button'); if (!b) return; answer(b.dataset.t === 'none' ? '?' : b.textContent.trim()); };
+
+  /* reveal */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  applyLang(new URLSearchParams(location.search).get('lang') === 'ar' ? 'ar' : 'en');
+})();
+</script>
+</body>
+</html>
