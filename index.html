@@ -143,8 +143,8 @@ html[lang="ar"] .role b{font-size:17px;line-height:1.6}
 
 /* 05 clinical interests: trial lens set */
 .interests{padding:30px 0 90px}
-.tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px;background:#2A2722;border-radius:18px;padding:34px 30px;box-shadow:inset 0 2px 0 rgba(255,255,255,.04),0 40px 70px -50px rgba(28,26,23,.7)}
-.tl{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;color:#EDE6DA}
+.tray{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 18px;background:#2A2722;border-radius:18px;padding:34px 30px;box-shadow:inset 0 2px 0 rgba(255,255,255,.04),0 40px 70px -50px rgba(28,26,23,.7)}
+.tl{flex:0 0 calc((100% - 72px)/5);display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;color:#EDE6DA}
 .tl .ring{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(255,255,255,.08) 45%,rgba(255,255,255,.02) 70%);border:7px solid #8E8679;position:relative;box-shadow:0 8px 18px -8px #000}
 .tl .ring::after{content:"";position:absolute;right:-17px;top:50%;width:16px;height:8px;margin-top:-4px;background:#8E8679;border-radius:2px}
 .tl:nth-child(odd) .ring{border-color:var(--gold)}
@@ -252,7 +252,7 @@ footer .ft{margin:2px 0 14px}
   .lens{border-radius:140px 140px 160px 160px / 110px 110px 150px 150px;padding:56px 34px 96px}
   .poster{max-width:420px;margin:0 auto}
   .dip{grid-template-columns:minmax(0,1fr)}
-  .tray{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tl{flex-basis:calc((100% - 36px)/3)}
 }
 @media (max-width:600px){
   .w{padding:0 16px}
@@ -262,6 +262,7 @@ footer .ft{margin:2px 0 14px}
   .unit{grid-template-columns:minmax(0,1fr);justify-items:start}
   .proj{grid-template-columns:minmax(0,1fr)}
   .tray{padding:28px 16px;gap:22px 8px}
+  .tl{flex-basis:calc((100% - 8px)/2)}
   .tl .ring{width:82px;height:82px}
   .tl b{font-size:14px}
   .slip{grid-template-columns:minmax(0,1fr)}
@@ -325,7 +326,7 @@ footer .ft{margin:2px 0 14px}
       <div class="cap"><span class="no">02</span><span data-t="ak">About me</span></div>
       <div class="nrow n1"><span class="n">N24</span><p data-t="n1">Hello, I&rsquo;m <b>Reham.</b></p></div>
       <div class="nrow n2"><span class="n">N18</span><p data-t="n2">An Optometry Doctor with a passion for clinical eye care, early detection, and patient education.</p></div>
-      <div class="nrow n3"><span class="n">N12</span><p data-t="n3">Alongside my clinical training, I bring nearly three years of experience in marketing, including strategic planning, social media management, content creation, visual design and branding, and customer engagement.</p></div>
+      <div class="nrow n3"><span class="n">N12</span><p data-t="n3">Alongside my clinical training, I bring nearly three years of experience in marketing.</p></div>
       <div class="nrow n4"><span class="n">N8</span><p data-t="n4">My multidisciplinary background allows me to approach healthcare from both clinical and marketing perspectives, combining scientific knowledge with effective communication and creativity.</p></div>
       <div class="nrow n5"><span class="n">N5</span><p data-t="n5">If you read this line without squinting, your near vision is fine. If you&rsquo;re hiring, keep scrolling.</p></div>
     </div>
@@ -372,9 +373,7 @@ footer .ft{margin:2px 0 14px}
           <ul>
             <li data-t="ma">Marketing strategy and campaign planning</li>
             <li data-t="mb">Social media management</li>
-            <li data-t="mc">Content writing and development</li>
             <li data-t="md">Visual design and branding</li>
-            <li data-t="me">Print and digital marketing materials</li>
             <li data-t="mf">Photography and videography</li>
             <li data-t="mg">Video editing and production</li>
             <li data-t="mh">Customer communication and engagement</li>
@@ -406,12 +405,9 @@ footer .ft{margin:2px 0 14px}
     <div class="tray rv">
       <div class="tl"><div class="ring"><span>01</span></div><b data-t="i1">Primary Eye Care</b></div>
       <div class="tl"><div class="ring"><span>02</span></div><b data-t="i2">Pediatric Optometry</b></div>
-      <div class="tl"><div class="ring"><span>03</span></div><b data-t="i3">Orthoptics &amp; Strabismus</b></div>
-      <div class="tl"><div class="ring"><span>04</span></div><b data-t="i4">Binocular Vision</b></div>
-      <div class="tl"><div class="ring"><span>05</span></div><b data-t="i5">Myopia Management</b></div>
-      <div class="tl"><div class="ring"><span>06</span></div><b data-t="i6">Specialty Contact Lenses</b></div>
-      <div class="tl"><div class="ring"><span>07</span></div><b data-t="i7">Ocular Disease Detection</b></div>
-      <div class="tl"><div class="ring"><span>08</span></div><b data-t="i8">Ocular Manifestations of Systemic Diseases</b></div>
+      <div class="tl"><div class="ring"><span>03</span></div><b data-t="i5">Myopia Management</b></div>
+      <div class="tl"><div class="ring"><span>04</span></div><b data-t="i6">Contact Lenses</b></div>
+      <div class="tl"><div class="ring"><span>05</span></div><b data-t="i7">Ocular Disease Detection</b></div>
     </div>
   </div>
 </section>
@@ -522,7 +518,7 @@ footer .ft{margin:2px 0 14px}
     ak:'نبذة عني',
     n1:'مرحبًا، أنا <b>رهام.</b>',
     n2:'دكتورة بصريات، شغوفة بالرعاية السريرية للعين، والاكتشاف المبكر، وتثقيف المرضى.',
-    n3:'إلى جانب تدريبي السريري، أملك قرابة ثلاث سنوات من الخبرة في التسويق، تشمل التخطيط الاستراتيجي، وإدارة وسائل التواصل الاجتماعي، وصناعة المحتوى، والتصميم البصري والهوية، والتواصل مع العملاء.',
+    n3:'إلى جانب تدريبي السريري، أملك قرابة ثلاث سنوات من الخبرة في التسويق.',
     n4:'خلفيتي المتعددة التخصصات تمكّنني من النظر إلى الرعاية الصحية من زاويتين، سريرية وتسويقية، وتجمع بين المعرفة العلمية والتواصل الفعّال والإبداع.',
     n5:'إن قرأتَ هذا السطر دون أن تضيّق عينيك، فنظرك القريب سليم. وإن كنت تبحث عن موظفة، فتابع النزول.',
     ek:'التعليم والتسجيل المهني', ek2:'الدرجة العلمية',
@@ -537,12 +533,12 @@ footer .ft{margin:2px 0 14px}
     r3p:'تدريب سريري في البصريات، والعدسات اللاصقة، والاطلاع على عمليات PRK.',
     r4:'متطوعة بصريات', r4o:'مستشفى الملك فهد التخصصي، بريدة', r4d:'أكتوبر 2025 – نوفمبر 2025',
     m1:'أخصائية تسويق', m1d:'مارس 2024 – أغسطس 2026',
-    ma:'استراتيجية التسويق وتخطيط الحملات', mb:'إدارة وسائل التواصل الاجتماعي', mc:'كتابة المحتوى وتطويره', md:'التصميم البصري والهوية',
-    me:'المواد التسويقية المطبوعة والرقمية', mf:'التصوير الفوتوغرافي والمرئي', mg:'مونتاج الفيديو وإنتاجه', mh:'التواصل مع العملاء وتعزيز تفاعلهم',
+    ma:'استراتيجية التسويق وتخطيط الحملات', mb:'إدارة وسائل التواصل الاجتماعي', md:'التصميم البصري والهوية',
+    mf:'التصوير الفوتوغرافي والمرئي', mg:'مونتاج الفيديو وإنتاجه', mh:'التواصل مع العملاء وتعزيز تفاعلهم',
     pk:'لوحة فحص الألوان', ph:'ما الرقم الذي تراه؟', pp:'هناك رقم مخفي بين النقاط.', none:'لا شيء',
     ik:'الاهتمامات السريرية',
-    i1:'الرعاية الأولية للعين', i2:'بصريات الأطفال', i3:'تقويم البصر والحول', i4:'الرؤية الثنائية',
-    i5:'التحكم في قصر النظر', i6:'العدسات اللاصقة التخصصية', i7:'الكشف عن أمراض العين', i8:'المظاهر العينية للأمراض الجهازية',
+    i1:'الرعاية الأولية للعين', i2:'بصريات الأطفال',
+    i5:'التحكم في قصر النظر', i6:'العدسات اللاصقة', i7:'الكشف عن أمراض العين',
     sk:'البحث العلمي والمشاركات الأكاديمية', pb:'ملصق بحثي', s1:'عرض ملصق بحثي', s2:'قُدّم في',
     s3:'مؤتمر البحث العلمي بجامعة القصيم', s4:'مؤتمر البصريات السعودي العاشر',
     t1:'متحدثة', t1s:'المؤتمر الدولي الرابع لسلامة المرضى SPSC، 2023', t1p:'مثّلت جامعة القصيم وقدّمت محتوى توعويًا عن سلامة المرضى.',
