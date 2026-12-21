@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Alexandria:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&family=Alexandria:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{
   --wall:#F3EEE5; --paper:#FFFDF8; --ink:#1C1A17; --ink-2:#5A544B; --ink-3:#8E8679; --line:#DDD5C7;
@@ -19,20 +19,16 @@
   --red:#C8323F; --sage:#4F6B58; --sage-bg:#E5EBE3; --plum:#6B4A6E; --plum-bg:#EFE6EE;
   --f:"Outfit",system-ui,sans-serif;
 }
-html[lang="ar"]{ --f:"Alexandria",system-ui,sans-serif; }
 *{box-sizing:border-box}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--wall);color:var(--ink);font:300 17px/1.65 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-html[lang="ar"] body{font-size:15.5px;line-height:1.95}
 b,strong{font-weight:600}
 a{color:inherit}
 .w{max-width:1100px;margin:0 auto;padding:0 24px}
 .cap{font:500 12px var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
 .cap .no{color:var(--gold-d);margin-inline-end:8px}
-html[lang="ar"] .cap{letter-spacing:0;font-size:13px}
 .title{font:300 clamp(34px,4.8vw,54px)/1.1 var(--f);margin:8px 0 0;letter-spacing:-.015em}
 .title b{font-weight:600}
-html[lang="ar"] .title{letter-spacing:0;line-height:1.45;font-size:clamp(28px,4vw,44px)}
 .head{text-align:center;margin-bottom:46px}
 .head p{color:var(--ink-2);max-width:560px;margin:12px auto 0}
 .pill{height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:var(--wall);font:500 14px var(--f);display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;color:var(--ink)}
@@ -68,10 +64,8 @@ html[lang="ar"] .title{letter-spacing:0;line-height:1.45;font-size:clamp(28px,4v
 .wall-copy{margin-top:34px;position:relative}
 .wall h1{font:200 clamp(46px,7.2vw,86px)/1 var(--f);margin:12px 0 12px;letter-spacing:-.03em}
 .wall h1 b{font-weight:600;letter-spacing:-.02em}
-html[lang="ar"] .wall h1{font-weight:300;letter-spacing:0;line-height:1.35;font-size:clamp(40px,6.2vw,70px)}
 .roles{font:500 15px var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);display:flex;gap:14px;justify-content:center;flex-wrap:wrap;align-items:center}
 .roles i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
-html[lang="ar"] .roles{letter-spacing:0;font-size:16px}
 .tag1{font:300 clamp(22px,2.8vw,28px)/1.3 var(--f);margin:22px 0 2px}
 .tag1 b{font-weight:600}
 .tag2{color:var(--ink-3);margin:0}
@@ -92,11 +86,6 @@ html[lang="ar"] .roles{letter-spacing:0;font-size:16px}
 .n3 p{font-size:17.5px;line-height:1.6}
 .n4 p{font-size:15px;line-height:1.65;color:var(--ink-2)}
 .n5 p{font-size:12.5px;line-height:1.6;color:var(--ink-3)}
-html[lang="ar"] .n1 p,html[lang="ar"] .n2 p{line-height:1.7}
-html[lang="ar"] .n2 p{font-size:clamp(18px,2.5vw,22px)}
-html[lang="ar"] .n3 p{font-size:16px;line-height:1.9}
-html[lang="ar"] .n4 p{font-size:14.5px;line-height:1.95}
-html[lang="ar"] .n5 p{font-size:12.5px;line-height:1.9}
 
 /* 03 education: diploma */
 .edu{padding:30px 0 90px}
@@ -104,7 +93,6 @@ html[lang="ar"] .n5 p{font-size:12.5px;line-height:1.9}
 .dip-main{padding:40px clamp(22px,5vw,52px);position:relative}
 .dip-main h3{font:300 clamp(28px,3.6vw,40px)/1.15 var(--f);margin:10px 0 6px}
 .dip-main h3 b{font-weight:600}
-html[lang="ar"] .dip-main h3{line-height:1.5}
 .dip-main .org{color:var(--ink-2)}
 .dip-main .yrs{font:500 14px "Outfit",sans-serif;color:var(--ink-3);letter-spacing:.08em;margin-top:4px;direction:ltr;unicode-bidi:isolate;display:inline-block}
 .hon{display:inline-flex;align-items:center;gap:8px;margin-top:20px;background:var(--gold-bg);color:#7A5A06;border-radius:999px;padding:6px 14px;font-weight:500;font-size:14px}
@@ -128,12 +116,10 @@ html[lang="ar"] .dip-main h3{line-height:1.5}
 .lens::after{content:"";position:absolute;top:30px;inset-inline-start:46px;width:60px;height:22px;border-radius:50%;border-top:3px solid rgba(255,255,255,.95);transform:rotate(-18deg)}
 .bridge{height:28px;border-top:10px solid var(--ink);border-radius:50% 50% 0 0 / 100% 100% 0 0;align-self:start;margin-top:150px}
 .lens h3{margin:0 0 2px;text-align:center;font:500 12.5px var(--f);letter-spacing:.2em;text-transform:uppercase}
-html[lang="ar"] .lens h3{letter-spacing:0;font-size:15px}
 .lens.clin h3{color:var(--sage)}.lens.crea h3{color:var(--plum)}
 .lens .eye{text-align:center;font:200 40px "Outfit",sans-serif;margin-bottom:16px;direction:ltr}
 .role{padding:14px 0;border-top:1px solid rgba(28,26,23,.1)}
 .role b{display:block;font:500 19px/1.3 var(--f)}
-html[lang="ar"] .role b{font-size:17px;line-height:1.6}
 .role span{display:block;font-size:14.5px;color:var(--ink-2)}
 .role small{display:block;font-size:13px;color:var(--ink-3);margin-top:1px}
 .role p{margin:6px 0 0;font-size:14.5px;color:var(--ink-2);line-height:1.6}
@@ -159,7 +145,6 @@ html[lang="ar"] .role b{font-size:17px;line-height:1.6}
 .poster:hover{transform:rotate(0) scale(1.01)}
 .poster img{display:block;width:100%;height:auto;border-radius:2px}
 .poster .band{position:absolute;top:-14px;inset-inline-start:18px;background:var(--red);color:#fff;font:500 11px var(--f);letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:3px}
-html[lang="ar"] .poster .band{letter-spacing:0;font-size:12.5px}
 .ptitle{font:400 clamp(21px,2.4vw,26px)/1.35 var(--f);margin:16px 0 10px}
 .at{display:flex;flex-direction:column;gap:6px;margin:0 0 6px;padding:0;list-style:none}
 .at li{display:flex;gap:12px;align-items:center;font-size:15.5px}
@@ -183,7 +168,6 @@ html[lang="ar"] .poster .band{letter-spacing:0;font-size:12.5px}
 .guess button{font:500 16px var(--f);min-width:56px;height:48px;padding:0 18px;border-radius:999px;border:1.5px solid #5A544B;background:transparent;color:#fff;cursor:pointer}
 .guess button:hover{border-color:var(--gold)}
 .verdict{margin-top:18px;min-height:60px;font:300 22px/1.45 var(--f);color:#fff}
-html[lang="ar"] .verdict{font-size:18px;line-height:1.8}
 .verdict em{color:var(--gold);font-style:normal;font-weight:500}
 
 /* 07 leadership */
@@ -218,7 +202,6 @@ html[lang="ar"] .verdict{font-size:18px;line-height:1.8}
 .certs-s{padding:0 0 30px}
 .certs{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .cert{display:flex;gap:14px;align-items:center;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:10px 22px 10px 10px}
-html[dir="rtl"] .cert{padding:10px 10px 10px 22px}
 .cert .ic{width:40px;height:40px;border-radius:50%;background:var(--gold-bg);color:#7A5A06;display:grid;place-items:center;flex:none}
 .cert .ic svg{width:20px;height:20px}
 .cert b{display:block;font-weight:500;font-size:15px;line-height:1.35}
@@ -283,7 +266,6 @@ footer .ft{margin:2px 0 14px}
 <div class="top">
   <a class="logo-pill" href="#top" aria-label="Reham Alnwaiser"><img src="assets/logo.png" alt="Reham Alnwaiser logo" width="44" height="30"></a>
   <div class="top-r">
-    <button class="pill" id="lang" type="button">عربي</button>
     <a class="pill dark li" href="https://www.linkedin.com/in/reham-alnwaiser-a6537b308/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="t">LinkedIn</span></a>
   </div>
 </div>
@@ -511,76 +493,21 @@ footer .ft{margin:2px 0 14px}
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = s => document.querySelector(s);
 
-  const AR = {
-    h1:'رهام <b>النويصر</b>', ro1:'دكتورة بصريات', ro2:'أخصائية تسويق',
-    tg1:'تخصصان. <b>ورؤية واحدة.</b>', tg2:'حيث تلتقي الرؤية بالاستراتيجية.',
-    ex:'اكتشف رحلتي', put:'البس النظارة', hint:'مرّر المؤشر على اللوحة لترى من خلال العدسة',
-    ak:'نبذة عني',
-    n1:'مرحبًا، أنا <b>رهام.</b>',
-    n2:'دكتورة بصريات، شغوفة بالرعاية السريرية للعين، والاكتشاف المبكر، وتثقيف المرضى.',
-    n3:'إلى جانب تدريبي السريري، أملك قرابة ثلاث سنوات من الخبرة في التسويق.',
-    n4:'خلفيتي المتعددة التخصصات تمكّنني من النظر إلى الرعاية الصحية من زاويتين، سريرية وتسويقية، وتجمع بين المعرفة العلمية والتواصل الفعّال والإبداع.',
-    n5:'إن قرأتَ هذا السطر دون أن تضيّق عينيك، فنظرك القريب سليم. وإن كنت تبحث عن موظفة، فتابع النزول.',
-    ek:'التعليم والتسجيل المهني', ek2:'الدرجة العلمية',
-    e1:'دكتور البصريات <b>(OD)</b>', e2:'جامعة القصيم | كلية البصريات', e3:'تخرجت مع مرتبة الشرف',
-    g1:'التصنيف والتسجيل المهني', g2:'الهيئة السعودية للتخصصات الصحية (SCFHS)',
-    xk:'الخبرات المهنية', cl:'الخبرة السريرية', cr:'الخبرة التسويقية',
-    r1:'طبيبة امتياز بصريات', r1o:'مستشفى الملك فهد الجامعي، الخبر', r1d:'نوفمبر 2026 – حتى الآن',
-    r1p:'تدريب سريري في بصريات الأطفال، وتقويم البصر، والرؤية الثنائية، وتقييم الانكسار.',
-    r2:'طبيبة امتياز بصريات', r2o:'مستشفى الملك سعود، عنيزة', r2d:'يوليو 2026 – نوفمبر 2026',
-    r2p:'فحوصات سريرية، وقياس الانكسار، والتصوير التشخيصي للعين، والمشاركة في تقييم الجزء الأمامي والخلفي للعين مع أطباء العيون.',
-    r3:'متدرّبة بصريات سريرية', r3o:'مركز فيجن التخصصي للعيون، بريدة', r3d:'يونيو 2025 – سبتمبر 2025',
-    r3p:'تدريب سريري في البصريات، والعدسات اللاصقة، والاطلاع على عمليات PRK.',
-    r4:'متطوعة بصريات', r4o:'مستشفى الملك فهد التخصصي، بريدة', r4d:'أكتوبر 2025 – نوفمبر 2025',
-    m1:'أخصائية تسويق', m1d:'مارس 2024 – أغسطس 2026',
-    ma:'استراتيجية التسويق وتخطيط الحملات', mb:'إدارة وسائل التواصل الاجتماعي', md:'التصميم البصري والهوية',
-    mf:'التصوير الفوتوغرافي والمرئي', mg:'مونتاج الفيديو وإنتاجه', mh:'التواصل مع العملاء وتعزيز تفاعلهم',
-    pk:'لوحة فحص الألوان', ph:'ما الرقم الذي تراه؟', pp:'هناك رقم مخفي بين النقاط.', none:'لا شيء',
-    ik:'الاهتمامات السريرية',
-    i1:'الرعاية الأولية للعين', i2:'بصريات الأطفال',
-    i5:'التحكم في قصر النظر', i6:'العدسات اللاصقة', i7:'الكشف عن أمراض العين',
-    sk:'البحث العلمي والمشاركات الأكاديمية', pb:'ملصق بحثي', s1:'عرض ملصق بحثي', s2:'قُدّم في',
-    s3:'مؤتمر البحث العلمي بجامعة القصيم', s4:'مؤتمر البصريات السعودي العاشر',
-    t1:'متحدثة', t1s:'المؤتمر الدولي الرابع لسلامة المرضى SPSC، 2023', t1p:'مثّلت جامعة القصيم وقدّمت محتوى توعويًا عن سلامة المرضى.',
-    t2:'متحدثة ضيفة – التوعية بالتبرع بالدم', t2s:'التطوع الصحي، 2024',
-    lk:'القيادة والمشاركة المجتمعية',
-    h1a:'ساعة تطوعية', h1b:'المنصة الوطنية للعمل التطوعي', h2a:'ساعة تطوع صحي', h2b:'وزارة الصحة',
-    u1:'قائدة وحدة العلاقات الخارجية وعضوة فريق المحتوى', u2:'مبادرة لنبصر معًا',
-    u3:'أساهم في صحة العين المجتمعية من خلال الشراكات الخارجية، ومبادرات فحص النظر، وتنسيق الفعاليات، وإعداد المحتوى التوعوي، وتصميم المواد التثقيفية والترويجية.',
-    jk:'مشاريع مختارة',
-    j1:'التسويق والفعاليات', j1p:'إطلاق ثلاثة فروع لمقهى وتنظيم احتفال ذكرى تأسيسه.',
-    j2:'التصميم البصري والهوية', j2p:'هويات بصرية للحملات التسويقية، والمواد المطبوعة والرقمية.',
-    j3:'الإنتاج الإعلامي', j3p:'إنتاج فيديوهات ترويجية احترافية وتصوير تجاري.',
-    j4:'التثقيف الصحي', j4p:'محتوى تثقيفي، وتجارب تفاعلية، ومواد توعوية بصحة العين.',
-    ck:'الشهادات والتطوير المهني',
-    c1:'الإسعافات الأولية', c1s:'هيئة الهلال الأحمر السعودي', c2:'دورة البصريات والتشخيص',
-    ok:'لنتواصل', oh:'العلاقات المميزة تبدأ بحوار.',
-    op:'منفتحة على الفرص المهنية، والتعاونات الهادفة، والمشاريع في مجالي الرعاية الصحية والتسويق.',
-    st:'الموعد القادم', ss:'بدون قائمة انتظار',
-    fn:'رهام النويصر', fq:'حيث تلتقي الرؤية بالاستراتيجية.', fc:'© 2026 رهام النويصر. جميع الحقوق محفوظة.'
-  };
   const EN = {}; document.querySelectorAll('[data-t]').forEach(el => { if (!(el.dataset.t in EN)) EN[el.dataset.t] = el.innerHTML; });
   const V = {
-    en:{ title:'Reham Alnwaiser · Optometry Doctor | Marketing Specialist', lang:'عربي', off:'Take them off',
+    en:{ title:'Reham Alnwaiser · Optometry Doctor | Marketing Specialist', off:'Take them off',
       right:'Yes, <em>2</em>. Two disciplines, optometry and marketing. <em>One vision.</em>',
       wrong:n=>`You saw <em>${n}</em>? It&rsquo;s a <em>2</em>: two disciplines, one vision. A full colour vision test is worth a visit.`,
-      none:'Nothing? It&rsquo;s a <em>2</em>. If it was hard to see, a proper colour vision test is a good idea.' },
-    ar:{ title:'رهام النويصر · دكتورة بصريات | أخصائية تسويق', lang:'EN', off:'انزع النظارة',
-      right:'صحيح، <em>2</em>. تخصصان: البصريات والتسويق. <em>ورؤية واحدة.</em>',
-      wrong:n=>`رأيت <em>${n}</em>؟ الرقم هو <em>2</em>: تخصصان ورؤية واحدة. فحص الألوان الكامل يستحق زيارة.`,
-      none:'لم ترَ شيئًا؟ الرقم هو <em>2</em>. إذا صعبت رؤيته، ففحص الألوان الكامل فكرة جيدة.' }
+      none:'Nothing? It&rsquo;s a <em>2</em>. If it was hard to see, a proper colour vision test is a good idea.' }
   };
   let lang = 'en', last = null;
   function applyLang(n){
-    lang = n; const h = document.documentElement; h.lang = n; h.dir = n === 'ar' ? 'rtl' : 'ltr'; document.title = V[n].title;
-    const d = n === 'ar' ? AR : EN; document.querySelectorAll('[data-t]').forEach(el => { const v = d[el.dataset.t]; if (v != null) el.innerHTML = v; });
-    $('#lang').textContent = V[n].lang; setSpecsLabel(); if (last) answer(last);
+    lang = n; document.title = V[n].title; setSpecsLabel(); if (last) answer(last);
   }
-  $('#lang').onclick = () => applyLang(lang === 'en' ? 'ar' : 'en');
 
   /* chart lens */
   const sharp = $('#sharp'), chart = $('#chart'); let on = false;
-  function setSpecsLabel(){ $('#specsBtn').innerHTML = on ? V[lang].off : (lang === 'ar' ? AR.put : EN.put); }
+  function setSpecsLabel(){ $('#specsBtn').innerHTML = on ? V[lang].off : EN.put; }
   function lensAt(x, y, r){ sharp.style.setProperty('--x', x + 'px'); sharp.style.setProperty('--y', y + 'px'); sharp.style.setProperty('--r', r + 'px'); }
   function wear(v){ on = v; chart.classList.toggle('on', v); const b = chart.getBoundingClientRect(); sharp.classList.remove('drag'); lensAt(b.width / 2, b.height / 2, v ? Math.hypot(b.width, b.height) : 0); setSpecsLabel(); }
   chart.addEventListener('pointermove', e => { if (on || e.pointerType !== 'mouse') return; const b = chart.getBoundingClientRect(); sharp.classList.add('drag'); lensAt(e.clientX - b.left, e.clientY - b.top, 80); });
@@ -636,7 +563,7 @@ footer .ft{margin:2px 0 14px}
   }), { threshold: .12 });
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
-  applyLang(new URLSearchParams(location.search).get('lang') === 'ar' ? 'ar' : 'en');
+  applyLang('en');
 })();
 </script>
 </body>
