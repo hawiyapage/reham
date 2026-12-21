@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&family=Alexandria:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --wall:#F3EEE5; --paper:#FFFDF8; --ink:#1C1A17; --ink-2:#5A544B; --ink-3:#8E8679; --line:#DDD5C7;
@@ -180,9 +180,9 @@ a{color:inherit}
 .hours b{display:block;font-weight:500;font-size:18px;margin-top:10px}
 .hours .src{display:block;color:var(--ink-3);font-size:14.5px}
 .unit{margin-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;border-block:1.5px solid var(--ink);padding:28px 4px}
-.unit .seal{width:110px;height:110px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;text-align:center;font:500 11px/1.25 "Outfit",sans-serif;letter-spacing:.08em;padding:10px;position:relative}
-.unit .seal::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px dashed var(--ink-3)}
-.unit .seal em{display:block;font:400 17px/1.2 "Alexandria",sans-serif;letter-spacing:0;font-style:normal;margin-top:2px}
+.unit .seal{width:120px;height:120px;border-radius:50%;border:2px solid var(--ink);background:#fff;display:grid;place-items:center;padding:14px;position:relative;overflow:hidden}
+.unit .seal img{width:100%;height:auto;display:block;position:relative}
+.unit .seal::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px dashed var(--ink-3)}
 .unit h3{margin:0;font:500 20px/1.35 var(--f)}
 .unit .org{color:var(--red);font-weight:500;font-size:15px}
 .unit p{margin:8px 0 0;color:var(--ink-2)}
@@ -429,7 +429,7 @@ footer .ft{margin:2px 0 14px}
       <div class="hours"><span class="num"><span class="cnt" data-to="320">320</span><sup>+</sup></span><b data-t="h2a">Health Volunteer Hours</b><span class="src" data-t="h2b">Ministry of Health</span></div>
     </div>
     <div class="unit rv">
-      <div class="seal" aria-hidden="true"><div>TO SIGHT TOGETHER<em>لنبصر معًا</em></div></div>
+      <div class="seal"><img src="assets/sight-together.png" alt="To Sight Together logo" width="300" height="300" loading="lazy"></div>
       <div>
         <h3 data-t="u1">External Relations Unit Leader &amp; Content Team Member</h3>
         <div class="org" data-t="u2">To Sight Together Initiative</div>
